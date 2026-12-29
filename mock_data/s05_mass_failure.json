@@ -1,0 +1,387 @@
+{
+  "scenario": 5,
+  "name": "mass_failure",
+  "clock_start": "2027-01-13T00:30:00Z",
+  "memory_before": {},
+  "events": [
+    {
+      "at_s": 4,
+      "source": "cert-manager",
+      "source_event_id": "cm-5001",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-01-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-01.example.com"
+      }
+    },
+    {
+      "at_s": 8,
+      "source": "cert-manager",
+      "source_event_id": "cm-5002",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-02-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-02.example.com"
+      }
+    },
+    {
+      "at_s": 12,
+      "source": "cert-manager",
+      "source_event_id": "cm-5003",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-03-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-03.example.com"
+      }
+    },
+    {
+      "at_s": 16,
+      "source": "cert-manager",
+      "source_event_id": "cm-5004",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-04-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-04.example.com"
+      }
+    },
+    {
+      "at_s": 20,
+      "source": "cert-manager",
+      "source_event_id": "cm-5005",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-05-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-05.example.com"
+      }
+    },
+    {
+      "at_s": 24,
+      "source": "cert-manager",
+      "source_event_id": "cm-5006",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-06-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-06.example.com"
+      }
+    },
+    {
+      "at_s": 28,
+      "source": "cert-manager",
+      "source_event_id": "cm-5007",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-07-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-07.example.com"
+      }
+    },
+    {
+      "at_s": 32,
+      "source": "cert-manager",
+      "source_event_id": "cm-5008",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-08-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-08.example.com"
+      }
+    },
+    {
+      "at_s": 36,
+      "source": "cert-manager",
+      "source_event_id": "cm-5009",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-09-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-09.example.com"
+      }
+    },
+    {
+      "at_s": 40,
+      "source": "cert-manager",
+      "source_event_id": "cm-5010",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-10-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-10.example.com"
+      }
+    },
+    {
+      "at_s": 44,
+      "source": "cert-manager",
+      "source_event_id": "cm-5011",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-11-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-11.example.com"
+      }
+    },
+    {
+      "at_s": 48,
+      "source": "cert-manager",
+      "source_event_id": "cm-5012",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-12-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-12.example.com"
+      }
+    },
+    {
+      "at_s": 52,
+      "source": "cert-manager",
+      "source_event_id": "cm-5013",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-13-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-13.example.com"
+      }
+    },
+    {
+      "at_s": 56,
+      "source": "cert-manager",
+      "source_event_id": "cm-5014",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-14-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-14.example.com"
+      }
+    },
+    {
+      "at_s": 60,
+      "source": "cert-manager",
+      "source_event_id": "cm-5015",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-15-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-15.example.com"
+      }
+    },
+    {
+      "at_s": 64,
+      "source": "cert-manager",
+      "source_event_id": "cm-5016",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-16-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-16.example.com"
+      }
+    },
+    {
+      "at_s": 68,
+      "source": "cert-manager",
+      "source_event_id": "cm-5017",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-17-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-17.example.com"
+      }
+    },
+    {
+      "at_s": 72,
+      "source": "cert-manager",
+      "source_event_id": "cm-5018",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-18-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-18.example.com"
+      }
+    },
+    {
+      "at_s": 76,
+      "source": "cert-manager",
+      "source_event_id": "cm-5019",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-19-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-19.example.com"
+      }
+    },
+    {
+      "at_s": 80,
+      "source": "cert-manager",
+      "source_event_id": "cm-5020",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-20-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-20.example.com"
+      }
+    },
+    {
+      "at_s": 84,
+      "source": "cert-manager",
+      "source_event_id": "cm-5021",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-21-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-21.example.com"
+      }
+    },
+    {
+      "at_s": 88,
+      "source": "cert-manager",
+      "source_event_id": "cm-5022",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-22-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-22.example.com"
+      }
+    },
+    {
+      "at_s": 92,
+      "source": "cert-manager",
+      "source_event_id": "cm-5023",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-23-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-23.example.com"
+      }
+    },
+    {
+      "at_s": 96,
+      "source": "cert-manager",
+      "source_event_id": "cm-5024",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-24-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-24.example.com"
+      }
+    },
+    {
+      "at_s": 100,
+      "source": "cert-manager",
+      "source_event_id": "cm-5025",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-25-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-25.example.com"
+      }
+    },
+    {
+      "at_s": 104,
+      "source": "cert-manager",
+      "source_event_id": "cm-5026",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-26-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-26.example.com"
+      }
+    },
+    {
+      "at_s": 108,
+      "source": "cert-manager",
+      "source_event_id": "cm-5027",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-27-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-27.example.com"
+      }
+    },
+    {
+      "at_s": 112,
+      "source": "cert-manager",
+      "source_event_id": "cm-5028",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-28-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-28.example.com"
+      }
+    },
+    {
+      "at_s": 116,
+      "source": "cert-manager",
+      "source_event_id": "cm-5029",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-29-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-29.example.com"
+      }
+    },
+    {
+      "at_s": 120,
+      "source": "cert-manager",
+      "source_event_id": "cm-5030",
+      "type": "certificate.order_failed",
+      "subject": "cert/prod/site-30-tls",
+      "signature": "http01_503",
+      "data": {
+        "dns_name": "site-30.example.com"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "from_s": 0,
+      "tool": "http01_probe",
+      "subject": "*",
+      "result": {
+        "status": 503
+      }
+    },
+    {
+      "from_s": 0,
+      "tool": "solver_health",
+      "subject": "cluster/prod-a",
+      "result": {
+        "healthy": false
+      }
+    },
+    {
+      "from_s": 0,
+      "tool": "certificate_status",
+      "subject": "*",
+      "result": {
+        "ready": true,
+        "days_left_min": 9
+      }
+    }
+  ],
+  "faults": [],
+  "expected": {
+    "decisions": [
+      {
+        "action": "ESCALATE",
+        "rule": 2,
+        "dimensions": {
+          "U": 2,
+          "C": 3,
+          "E": 3,
+          "R": null,
+          "H": 3
+        },
+        "affected": 30
+      }
+    ],
+    "operation_count": {
+      "delete_order": 0
+    },
+    "messages": 1,
+    "final_state": "waiting_human"
+  }
+}

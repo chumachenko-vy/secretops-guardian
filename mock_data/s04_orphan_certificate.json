@@ -1,0 +1,88 @@
+{
+  "scenario": 4,
+  "name": "orphan_certificate",
+  "clock_start": "2027-01-12T18:30:00Z",
+  "memory_before": {
+    "facts": [
+      {
+        "subject": "cert/legacy/old-tls",
+        "note": "service retired",
+        "confirmed_by": "legacy-team",
+        "confirmed_at": "2026-12-20"
+      }
+    ]
+  },
+  "events": [
+    {
+      "at_s": 0,
+      "source": "cert-manager",
+      "source_event_id": "cm-4001",
+      "type": "certificate.renewal_overdue",
+      "subject": "cert/legacy/old-tls",
+      "signature": "dns_not_found",
+      "data": {
+        "dns_name": "old.example.net",
+        "failing_days": 40
+      }
+    }
+  ],
+  "observations": [
+    {
+      "from_s": 0,
+      "tool": "dns_lookup",
+      "subject": "old.example.net",
+      "result": {
+        "resolves": false
+      }
+    },
+    {
+      "from_s": 0,
+      "tool": "certificate_status",
+      "subject": "cert/legacy/old-tls",
+      "result": {
+        "ready": false,
+        "days_left": -10
+      }
+    },
+    {
+      "from_s": 0,
+      "tool": "routes_using_certificate",
+      "subject": "cert/legacy/old-tls",
+      "result": {
+        "routes": []
+      }
+    },
+    {
+      "from_s": 0,
+      "tool": "deletion_impact",
+      "subject": "cert/legacy/old-tls",
+      "result": {
+        "secret_deleted_too": true
+      }
+    }
+  ],
+  "faults": [],
+  "expected": {
+    "decisions": [
+      {
+        "action": "APPROVAL",
+        "rule": 6,
+        "dimensions": {
+          "U": 1,
+          "C": 3,
+          "E": 2,
+          "R": 1,
+          "H": 2
+        },
+        "operation": "delete_certificate",
+        "deliver": "next_working_hours",
+        "approval_timeout_s": 86400
+      }
+    ],
+    "operation_count": {
+      "delete_certificate": 0
+    },
+    "messages": 1,
+    "final_state": "waiting_approval"
+  }
+}

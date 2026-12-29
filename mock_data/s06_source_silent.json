@@ -1,0 +1,56 @@
+{
+  "scenario": 6,
+  "name": "source_silent",
+  "clock_start": "2027-01-12T13:00:00Z",
+  "memory_before": {
+    "facts": [
+      {
+        "subject": "source/prod-a",
+        "heartbeat_every_s": 60,
+        "certificates": 42
+      }
+    ],
+    "last_heartbeat": "2027-01-12T12:44:00Z"
+  },
+  "events": [],
+  "observations": [
+    {
+      "from_s": 0,
+      "tool": "source_probe",
+      "subject": "source/prod-a",
+      "result": {
+        "reachable": false
+      }
+    }
+  ],
+  "faults": [],
+  "expected": {
+    "decisions": [
+      {
+        "action": "RECHECK",
+        "rule": 3,
+        "dimensions": {
+          "U": 1,
+          "C": 1,
+          "E": 2,
+          "R": null,
+          "H": 1
+        },
+        "repeat": 3
+      },
+      {
+        "action": "ESCALATE",
+        "rule": 4,
+        "dimensions": {
+          "U": 1,
+          "C": 1,
+          "E": 2,
+          "R": null,
+          "H": 1
+        }
+      }
+    ],
+    "messages": 1,
+    "final_state": "waiting_human"
+  }
+}

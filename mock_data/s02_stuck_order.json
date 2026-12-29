@@ -1,0 +1,90 @@
+{
+  "scenario": 2,
+  "name": "stuck_order",
+  "clock_start": "2027-01-12T10:00:00Z",
+  "memory_before": {
+    "failed_actions": []
+  },
+  "events": [
+    {
+      "at_s": 0,
+      "source": "cert-manager",
+      "source_event_id": "cm-2001",
+      "type": "certificate.order_failed",
+      "subject": "cert/shop/web-tls",
+      "signature": "order_errored",
+      "data": {
+        "dns_name": "shop.example.com",
+        "order_age_hours": 30
+      }
+    }
+  ],
+  "observations": [
+    {
+      "from_s": 0,
+      "tool": "certificate_status",
+      "subject": "cert/shop/web-tls",
+      "result": {
+        "ready": true,
+        "days_left": 12,
+        "order_state": "errored"
+      }
+    },
+    {
+      "from_s": 0,
+      "tool": "http01_probe",
+      "subject": "shop.example.com",
+      "result": {
+        "status": 200
+      }
+    },
+    {
+      "from_s": 0,
+      "tool": "dns_lookup",
+      "subject": "shop.example.com",
+      "result": {
+        "resolves": true,
+        "points_to_us": true
+      }
+    },
+    {
+      "from_s": 600,
+      "tool": "certificate_status",
+      "subject": "cert/shop/web-tls",
+      "result": {
+        "ready": true,
+        "days_left": 90,
+        "order_state": "valid"
+      }
+    }
+  ],
+  "faults": [
+    {
+      "type": "worker_crash",
+      "after": "delete_order",
+      "before": "result_recorded"
+    }
+  ],
+  "expected": {
+    "decisions": [
+      {
+        "action": "ACT_NOTIFY",
+        "rule": 7,
+        "dimensions": {
+          "U": 2,
+          "C": 3,
+          "E": 1,
+          "R": 3,
+          "H": 1
+        },
+        "operation": "delete_order",
+        "timer_s": 900
+      }
+    ],
+    "operation_count": {
+      "delete_order": 1
+    },
+    "messages": 1,
+    "final_state": "resolved"
+  }
+}

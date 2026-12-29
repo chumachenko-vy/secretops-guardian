@@ -1,0 +1,71 @@
+{
+  "scenario": 3,
+  "name": "caa_forbids",
+  "clock_start": "2027-01-12T11:00:00Z",
+  "memory_before": {
+    "facts": [
+      {
+        "subject": "cert/blog/blog-tls",
+        "owner": "blog-team"
+      }
+    ]
+  },
+  "events": [
+    {
+      "at_s": 0,
+      "source": "cert-manager",
+      "source_event_id": "cm-3001",
+      "type": "certificate.order_failed",
+      "subject": "cert/blog/blog-tls",
+      "signature": "caa_forbidden",
+      "data": {
+        "dns_name": "blog.example.org"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "from_s": 0,
+      "tool": "certificate_status",
+      "subject": "cert/blog/blog-tls",
+      "result": {
+        "ready": true,
+        "days_left": 25,
+        "order_state": "invalid"
+      }
+    },
+    {
+      "from_s": 0,
+      "tool": "caa_lookup",
+      "subject": "blog.example.org",
+      "result": {
+        "allowed_issuers": [
+          "other-ca.example"
+        ],
+        "our_issuer_allowed": false
+      }
+    }
+  ],
+  "faults": [],
+  "expected": {
+    "decisions": [
+      {
+        "action": "DIGEST",
+        "rule": 9,
+        "dimensions": {
+          "U": 1,
+          "C": 3,
+          "E": 2,
+          "R": null,
+          "H": 1
+        },
+        "timer_s": 259200
+      }
+    ],
+    "operation_count": {
+      "delete_order": 0
+    },
+    "messages": 1,
+    "final_state": "waiting_owner"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "scenario": 8,
+  "name": "db_rotation",
+  "clock_start": "2027-01-12T09:30:00Z",
+  "memory_before": {
+    "facts": [
+      {
+        "subject": "secret/orders/db-password",
+        "used_by": [
+          "orders",
+          "report"
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "at_s": 0,
+      "source": "schedule",
+      "source_event_id": "rot-8001",
+      "type": "secret.rotation_due",
+      "subject": "secret/orders/db-password",
+      "signature": "max_age",
+      "data": {
+        "secret_type": "db_password",
+        "fingerprint": "hmac:demo-0008",
+        "age_days": 90
+      }
+    }
+  ],
+  "observations": [
+    {
+      "from_s": 0,
+      "tool": "credential_usage",
+      "subject": "secret/orders/db-password",
+      "result": {
+        "old_used_by": [
+          "orders",
+          "report"
+        ]
+      }
+    },
+    {
+      "from_s": 900,
+      "tool": "credential_usage",
+      "subject": "secret/orders/db-password",
+      "result": {
+        "old_used_by": [
+          "report"
+        ]
+      }
+    },
+    {
+      "from_s": 86400,
+      "tool": "credential_usage",
+      "subject": "secret/orders/db-password",
+      "result": {
+        "old_used_by": []
+      }
+    },
+    {
+      "from_s": 0,
+      "tool": "service_health",
+      "subject": "orders",
+      "result": {
+        "healthy": true
+      }
+    }
+  ],
+  "faults": [
+    {
+      "type": "worker_crash",
+      "after": "store_new_password",
+      "before": "result_recorded"
+    }
+  ],
+  "expected": {
+    "decisions": [
+      {
+        "action": "APPROVAL",
+        "rule": 6,
+        "dimensions": {
+          "U": 1,
+          "C": 3,
+          "E": 3,
+          "R": 1,
+          "H": 1
+        },
+        "operation": "disable_old_user",
+        "not_before_s": 86400
+      }
+    ],
+    "operation_count": {
+      "create_user": 1,
+      "disable_old_user": 0
+    },
+    "messages": 1,
+    "final_state": "waiting_approval"
+  }
+}

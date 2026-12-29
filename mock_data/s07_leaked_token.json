@@ -1,0 +1,115 @@
+{
+  "scenario": 7,
+  "name": "leaked_token",
+  "clock_start": "2027-01-13T01:10:00Z",
+  "memory_before": {
+    "facts": [
+      {
+        "subject": "secret/payments/api-token",
+        "used_by": [
+          "payments",
+          "billing"
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "at_s": 0,
+      "source": "secret-scanner",
+      "source_event_id": "sc-7001",
+      "type": "secret.leaked",
+      "subject": "secret/payments/api-token",
+      "signature": "public_leak",
+      "data": {
+        "secret_type": "api_token",
+        "fingerprint": "hmac:demo-0007",
+        "repository": "example/payments",
+        "commit": "demo-commit-1",
+        "public": true
+      }
+    },
+    {
+      "at_s": 1,
+      "source": "secret-scanner",
+      "source_event_id": "sc-7001",
+      "type": "secret.leaked",
+      "subject": "secret/payments/api-token",
+      "signature": "public_leak",
+      "data": {
+        "secret_type": "api_token",
+        "fingerprint": "hmac:demo-0007",
+        "repository": "example/payments",
+        "commit": "demo-commit-1",
+        "public": true
+      }
+    },
+    {
+      "at_s": 2,
+      "source": "secret-scanner",
+      "source_event_id": "sc-7002",
+      "type": "secret.leaked",
+      "subject": "secret/payments/api-token",
+      "signature": "public_leak",
+      "data": {
+        "secret_type": "api_token",
+        "fingerprint": "hmac:demo-0007",
+        "repository": "example/payments",
+        "commit": "demo-commit-2",
+        "public": true
+      }
+    },
+    {
+      "at_s": 3,
+      "source": "secret-scanner",
+      "source_event_id": "sc-7003",
+      "type": "secret.leaked",
+      "subject": "secret/payments/api-token",
+      "signature": "public_leak",
+      "data": {
+        "secret_type": "api_token",
+        "fingerprint": "hmac:demo-0007",
+        "repository": "example/payments",
+        "commit": "demo-commit-3",
+        "public": true
+      }
+    }
+  ],
+  "observations": [
+    {
+      "from_s": 0,
+      "tool": "secret_metadata",
+      "subject": "secret/payments/api-token",
+      "result": {
+        "active": true,
+        "used_by": [
+          "payments",
+          "billing"
+        ]
+      }
+    }
+  ],
+  "faults": [],
+  "expected": {
+    "decisions": [
+      {
+        "action": "ESCALATE",
+        "rule": 1,
+        "dimensions": {
+          "U": 3,
+          "C": 3,
+          "E": 3,
+          "R": 1,
+          "H": 3
+        },
+        "approval_for": "revoke_token"
+      }
+    ],
+    "inbox_records": 3,
+    "operation_count": {
+      "revoke_token": 0
+    },
+    "messages": 1,
+    "final_state": "waiting_approval"
+  }
+}

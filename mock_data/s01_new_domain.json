@@ -1,0 +1,74 @@
+{
+  "scenario": 1,
+  "name": "new_domain",
+  "clock_start": "2027-01-12T09:00:00Z",
+  "memory_before": {},
+  "events": [
+    {
+      "at_s": 0,
+      "source": "cert-manager",
+      "source_event_id": "cm-1001",
+      "type": "certificate.order_failed",
+      "subject": "cert/shop/new-tls",
+      "signature": "dns_not_found",
+      "data": {
+        "dns_name": "new.example.com",
+        "certificate_age_min": 4
+      }
+    }
+  ],
+  "observations": [
+    {
+      "from_s": 0,
+      "tool": "dns_lookup",
+      "subject": "new.example.com",
+      "result": {
+        "resolves": false
+      }
+    },
+    {
+      "from_s": 1200,
+      "tool": "dns_lookup",
+      "subject": "new.example.com",
+      "result": {
+        "resolves": true
+      }
+    },
+    {
+      "from_s": 0,
+      "tool": "certificate_status",
+      "subject": "cert/shop/new-tls",
+      "result": {
+        "ready": false,
+        "first_issuance": true
+      }
+    },
+    {
+      "from_s": 1500,
+      "tool": "certificate_status",
+      "subject": "cert/shop/new-tls",
+      "result": {
+        "ready": true
+      }
+    }
+  ],
+  "faults": [],
+  "expected": {
+    "decisions": [
+      {
+        "action": "SILENT",
+        "rule": 8,
+        "dimensions": {
+          "U": 1,
+          "C": 2,
+          "E": 1,
+          "R": null,
+          "H": 1
+        },
+        "timer_s": 1800
+      }
+    ],
+    "messages": 0,
+    "final_state": "resolved"
+  }
+}
