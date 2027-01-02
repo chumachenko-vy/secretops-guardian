@@ -1,6 +1,6 @@
 # Прототип
 
-Коду ще немає. Планована структура:
+Готово: `policy.py`. Решта модулів у плані:
 
 | Модуль | Складова |
 |---|---|
@@ -13,4 +13,12 @@
 | `outbox.py` | Telegram і консоль |
 | `replay.py` | Програвання сценаріїв |
 
-Порядок: `policy.py` з тестами, потім `inbox.py` і `memory.py`, потім Temporal, наприкінці Telegram.
+Тести:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest -q
+```
+
+Порядок: `policy.py` з тестами (готово), потім `inbox.py` і `memory.py`, потім Temporal, наприкінці Telegram.
